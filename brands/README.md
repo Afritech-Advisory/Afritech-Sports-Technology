@@ -15,3 +15,9 @@ Rules:
    without the owner's permission, and the "Not affiliated with or endorsed by <owner>"
    line on the end card when the work is independent.
 4. Where the frames cannot tell, the file says ASK ME; never guess a club's colours.
+
+## Looks on file
+
+| Slug | Client | Source of truth | Status |
+|---|---|---|---|
+| `spring-cleaning-services` | Spring Cleaning Services, Atlanta (Cassius & Jarlene) | Copied 3 Dec 2026 from the root of [Afritech-Advisory/Spring-Cleaning-Services](https://github.com/Afritech-Advisory/Spring-Cleaning-Services). Edit there first, then copy here. | ASK ME: the owners' reference frames and feeling words |
