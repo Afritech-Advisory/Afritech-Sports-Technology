@@ -1,0 +1,43 @@
+# Brand
+
+Afritech Sports brand file for motion work. Every motion skill reads this file and
+MOTION.md before it builds anything. Written 3 December 2026 with the brand-intake
+skill (charlie947/motion-graphics-skills, MIT), from Afritech's brand rules and its
+shipped videos. Where a line says ASK ME, Claude asks Andrew and does not guess.
+
+## Name and what we do
+Afritech Sports (Afritech Sports Technology and Innovation Group Limited). Sports
+intelligence and technology advisory for African football: match intelligence,
+player scouting and CVs, tournament desks and technology sourcing.
+
+## Audience
+Clubs, agents and federations scouting and buying in African football, plus the
+broadcasters and academies around them. The master Four Sentences live in the
+afritech-four-sentences skill; sentence 1 of the shipped U-17 tour read "For clubs,
+agents and federations scouting Africa's young players".
+
+## What we promote (with the real link)
+- Tournament Desk and match intelligence briefings: the one action is "Book a briefing".
+- Player CV desk: https://afritech-advisory.github.io/afritech-sports-cv-desk/
+- Home site: https://afritechsports.github.io
+- Contact: andrewrukidi@gmail.com (Advisory@afritechsports.com appears on older
+  videos; the afritechsports.com domain is not live, so new work uses the Gmail).
+
+## The feeling
+Technical, premium, calm. Decision-grade evidence, never hype.
+
+## Assets
+- Colours (typed, from the brand rules of 29 Nov 2026): navy #1B2C55 (main),
+  green #16843D (accent), deep navy #0E1B3F (dark grounds), tints #EEF1F7 (page),
+  #E4EAF3 (cards), #EAF4EE (green band). Green text on light #106A30, green text on
+  navy #7FD39B, white text on green buttons.
+- Fonts: Barlow Condensed (display, titles, numbers), Source Sans 3 (body and
+  captions), JetBrains Mono (labels, timestamps, data tags).
+- Logo files: ASK ME. No clean SVG or PNG is in the repos; videos so far crop the
+  mark from the live page header (marketing/video-tour-template/assets.py). Every
+  post visual carries the Afritech logo, so ask Andrew for the file before a build.
+- The name "Afritech Sports" always appears in the brand colours and font.
+
+## Never
+Never use orange, teal, gold or blue accents, or plain white or plain black grounds.
+Never put an unchecked fact, score or scorer on screen.

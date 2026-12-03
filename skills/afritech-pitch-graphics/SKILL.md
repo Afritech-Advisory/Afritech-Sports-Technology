@@ -5,7 +5,8 @@ description: Build or update an Afritech 3D pitch graphics match page (pitch-vis
 
 # Afritech pitch graphics
 
-1. Read afritech-four-sentences first and write the four for this deliverable's reader.
+1. Read afritech-four-sentences first and write the four for this deliverable's reader. Then read MOTION.md
+   (repo root; Analysis look): deep navy #0E1B3F ground, not near-black. Data colours (heat, xT, xG) are kept for meaning.
 2. Check the footage against the dataset before building: scoreboard, venue, date, kits and score.
    If they differ, it is a different match and needs its own dataset (`pitch-visualizer/matches/<slug>.json`).
    Never place one match's tags on another match's footage. Prompts can name the wrong match: say so first.
