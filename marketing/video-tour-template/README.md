@@ -16,7 +16,13 @@ Every video goes out with **both the GIF and the end-card still** (`out/title-lo
 `out/still-end-card.jpg`), always together and always sent next to the MP4 and the posts.
 They are what goes in the first comment and in community posts.
 
-## Before you start: the Four Sentences
+## Before you start: MOTION.md and the Four Sentences
+
+Read [`MOTION.md`](../../MOTION.md) and [`brand.md`](../../brand.md) at the repo root first
+(for a client or event: `brands/<slug>/`). Every colour, font, timing and motion value
+comes from there; where this README disagrees, MOTION.md wins. The motion skills in
+`.claude/skills/` (motion-effects, animated-chart, title-sequence-3d, reel-export and the
+rest) can build extra scenes, openers and loops for a tour in the same system.
 
 Read the afritech-four-sentences skill first. The video must say, on its first screen, who
 it is for and end on one action. In the example that is "For clubs, agents and federations
@@ -57,8 +63,10 @@ Everything is computed from time `t` in `render(t)`, so every frame comes out th
 - **Quote card:** the `#quote` div shows during scene `s5q`. Use only a real quote, with no name unless the person agrees.
 - **Cold open:** `#poster` with a push-in, letterbox and blur on the title reveal.
 - **Palette:** `--maroon` (FIFA tournament maroon), `--gold` (now the tournament lime
-  #D4F53C) and `--wine`. For a non-FIFA page, swap these for Afritech navy #1A365D, teal
-  #0D9488 and gold #E9C46A.
+  #D4F53C) and `--wine`. That is the U-17 event skin. For a non-event video, use the
+  master look in [`MOTION.md`](../../MOTION.md): deep navy #0E1B3F ground, navy #1B2C55,
+  green #16843D as the only accent (#7FD39B for green text on navy). For a client or
+  event, use its `brands/<slug>/MOTION.md`, keeping the Afritech logo end card.
 
 ## Photos
 

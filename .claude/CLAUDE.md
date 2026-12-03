@@ -16,3 +16,20 @@ actually do?", rewrite before publishing.
 When work here shows a sharper way to say one of the four sentences for this
 repo's reader, put it to Andrew as a lettered Gatekeeper question. Don't change
 the master yourself.
+
+## Motion system (3 Dec 2026)
+
+Before designing, generating or animating anything, read MOTION.md in full.
+
+Every colour, font, timing and motion value comes from that file.
+
+The file sets the look, not the ambition. When I say go all out, go all out.
+
+If something I ask for is not covered there, ask me rather than choosing for yourself.
+
+When you have finished, check your own frames against MOTION.md, fix what fails, and only then show me.
+
+- The block above is Charlie Hills' read-first rule from brand-intake (charlie947/motion-graphics-skills, MIT), word for word.
+- brand.md and MOTION.md at this repo's root are the Afritech master. A client, club, federation or event gets its own pair in `brands/<slug>/` (brand-intake); the Afritech logo end card stays.
+- The 15 motion skills live in `.claude/skills/` and load in every Claude Code session here. Rebuild or update them with `python3 skills/motion-graphics/build.py --also ../afritech-sports-cv-desk` (see `skills/motion-graphics/README.md`). Never edit the copies in `.claude/skills/` by hand.
+- afritech-pitch-graphics and `marketing/video-tour-template` read MOTION.md first. Where an older file disagrees with MOTION.md, MOTION.md wins.
