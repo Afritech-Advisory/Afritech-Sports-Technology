@@ -5,8 +5,10 @@ Afritech Sports. Every colour, font, timing and motion value comes from here.
 The file sets the look, not the ambition. When Andrew says go all out, go all out.
 
 Built 3 December 2026 with the brand-intake method from Charlie Hills'
-motion-graphics-skills (MIT). Sources: the brand rules of 29 November 2026 (CLAUDE.md
-in both repos) and the two shipped videos, `marketing/linkedin/u17-tournament-desk-tour/`
+motion-graphics-skills (MIT). Colours and type moved on 4 December 2026 to the brand
+Andrew settled on 3 December 2026 (logo navy and blue, Montserrat only, no further
+palette changes; Gatekeeper answers 2D and 3D). Sources: Andrew's brand decision of
+3 December 2026 and the two shipped videos, `marketing/linkedin/u17-tournament-desk-tour/`
 and `marketing/linkedin/south-africa-v-kenya/v2/`, read from their code
 (`marketing/video-tour-template/stage.html`, `pitch-visualizer/scripts/reel/`).
 Where the sources could not tell, the line says ASK ME.
@@ -18,9 +20,9 @@ named look per job:
 
 | Look | Use it for | Ground |
 |---|---|---|
-| **Master: Afritech navy** | Anything Afritech says about itself: launches, desk and CV tours, milestones, explainers, promos, end cards | Deep navy #0E1B3F, or tint #EEF1F7 for light frames |
+| **Master: Afritech navy** | Anything Afritech says about itself: launches, desk and CV tours, milestones, explainers, promos, end cards | Logo navy #041448, or tint #EEF1F7 for light frames |
 | **Event skin** | A tournament or client deliverable (e.g. the U-17 tour in FIFA maroon and lime). Built from that client's own brand-intake in `brands/<slug>/`. The Afritech logo, wordmark and end card stay in Afritech colours | The event's or client's colours |
-| **Analysis** | Pitch-visualizer match reels: broadcast clip above, 3D pitch below | Deep navy #0E1B3F (the SA v Kenya reel used a near-black ground; new reels move to deep navy) |
+| **Analysis** | Pitch-visualizer match reels: broadcast clip above, 3D pitch below | Logo navy #041448 (the SA v Kenya reel used a near-black ground; new reels move to logo navy) |
 
 ASK ME: Andrew's five reference frames of motion he admires. When they arrive, run
 brand-intake Step 3 on them and fold what they add into sections 3 to 5 here. Brand
@@ -30,34 +32,39 @@ colours below win over anything sampled from a frame.
 
 | Hex | Role |
 |---|---|
-| #1B2C55 | Afritech navy. Main colour: headlines on light grounds, surfaces on dark grounds, the wordmark |
-| #16843D | Afritech green. The one accent: buttons, the active state, the number that matters, progress |
-| #0E1B3F | Deep navy. Every dark ground. Never plain black |
+| #041448 | Afritech logo navy. Main colour and every dark ground: headlines on light grounds, the wordmark, dark frames. Never plain black |
+| #006CD2 | Afritech blue. The one accent: buttons, the active state, the number that matters, progress, shapes and lines on navy |
 | #EEF1F7 | Page tint. Light grounds. Never plain white |
 | #E4EAF3 | Card tint. Cards and panels on a light ground |
-| #EAF4EE | Green band. Callout strips and chips on a light ground |
-| #106A30 | Green text on light tints |
-| #7FD39B | Green text on navy |
-| #FFFFFF | Only as text on a green button |
+| #E6F0FA | Blue band. Callout strips and chips on a light ground |
+| #0059AD | Blue text on light tints (6.1:1 on #EEF1F7) |
+| #7DB8F2 | Blue text on navy (8.4:1 on #041448). #006CD2 is never text on navy: it is only 3.4:1 |
+| #FFFFFF | Only as text on a blue button (5.2:1 on #006CD2) |
+
+Surfaces on a navy ground (cards, panels, hover states) are white at 6 to 10 % opacity
+with a 1 px line of white at 12 %, since the main navy and the dark ground are now the
+same colour.
 
 Colours kept for meaning, not decoration: chart series, the red error and loss state,
 amber "to fill" markers, and the pitch-visualizer heat and threat palette (magenta to
-yellow heat, xT and xG tags) in Analysis reels. No orange, teal, gold or blue accents.
+yellow heat, xT and xG tags) in Analysis reels. No orange, teal, gold or green accents. No further palette changes (Andrew, 3 Dec 2026).
 All text passes WCAG AA against its ground.
 
 ## 2. Fonts and type sizes
 
-At 1080 px wide (1080 x 1350 LinkedIn portrait is the house size):
+At 1080 px wide (1080 x 1350 LinkedIn portrait is the house size). Montserrat is the
+only typeface (never Inter); the weights do the work. Montserrat sets wider than the old
+condensed display face, so titles run a step smaller than before:
 
 | Role | Font | Size and weight |
 |---|---|---|
-| Hero title | Barlow Condensed | 96 to 120 px, 700, tight leading (0.95) |
-| Section or chapter title | Barlow Condensed | 56 to 72 px, 700 |
-| Big number | Barlow Condensed | 140 to 200 px, 700, tabular figures |
-| Body and captions | Source Sans 3 | 40 to 46 px, 600, burned in, word by word |
-| Labels, timestamps, data tags | JetBrains Mono | 22 to 28 px, 500, upper case, letter spacing 0.08 em |
+| Hero title | Montserrat | 84 to 104 px, 800, tight leading (0.98) |
+| Section or chapter title | Montserrat | 52 to 64 px, 700 |
+| Big number | Montserrat | 120 to 180 px, 800, tabular figures |
+| Body and captions | Montserrat | 38 to 44 px, 600, burned in, word by word |
+| Labels, timestamps, data tags | Montserrat | 22 to 26 px, 600, upper case, letter spacing 0.08 em, tabular figures |
 
-Fonts are embedded in every self-contained file. "Afritech Sports" is always set in
+Montserrat (SIL Open Font License 1.1) is embedded in every self-contained file. Every visual carries the Afritech logo. "Afritech Sports" is always set in
 the brand colours and font.
 
 ## 3. Timing: how things come in, hold and leave
@@ -92,14 +99,14 @@ the brand colours and font.
 
 Subtle film grain and vignette on every frame. Cards have soft shadows and 18 to 24 px
 corner radii. Pill chips for one-line takeaways. Burned-in captions with the key word in
-green (#7FD39B on navy), because most LinkedIn video plays on mute. Every video ships
+blue (#7DB8F2 on navy), because most LinkedIn video plays on mute. Every video ships
 with its title-loop GIF and end-card still.
 
 ## 6. Five things Afritech motion must never do
 
 1. Never show a fact, score, scorer, figure or player name that is not in the source
    (dataset, live page or approved fact list). Sample figures carry "illustrative" on screen.
-2. Never use plain black or plain white grounds, or orange, teal, gold or blue accents.
+2. Never use plain black or plain white grounds, or orange, teal, gold or green accents.
 3. Never end without the Afritech logo end card and one action (for example "Book a briefing").
 4. Never use a voice, accent or language Andrew has not chosen for that video.
 5. Never use footage or event images without the owner's credit on screen and the
@@ -118,4 +125,4 @@ The U-17 Tournament Desk tour (103 s, 1080 x 1350, 30 fps):
 5. A real reader quote, no name, on a dimmed ground.
 6. End card: logo, "Recruiting at the U-17 World Cup?", one button "Book a briefing",
    the contact line, the deadline and the not-affiliated line.
-In the master look, the same structure runs on deep navy with green as the only accent.
+In the master look, the same structure runs on logo navy #041448 with blue #006CD2 as the only accent.
