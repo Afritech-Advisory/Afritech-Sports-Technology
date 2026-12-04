@@ -50,7 +50,7 @@ SPECIFIC = {
     "newsletter-promo": "For Afritech, the 'edition' is a match report, desk update or LinkedIn post; the call to action is the one in the Four Sentences.",
     "reel-export": "LinkedIn house size stays 1080 x 1350; make the 9:16 version only when the post goes to Reels or TikTok.",
     "apple-launch-film": "The Apple look is borrowed for structure and pace only. Afritech's colours, type and logo come from MOTION.md; no Apple marks.",
-    "vox-explainer": "The Vox look is borrowed for method; colours and type come from MOTION.md (Barlow Condensed is the condensed face).",
+    "vox-explainer": "The Vox look is borrowed for method; colours and type come from MOTION.md (Montserrat only: use its 800 weight where the Vox look wants a bold condensed face).",
 }
 
 HEADER = """> Source: https://github.com/charlie947/motion-graphics-skills/tree/{commit}/skills/{name} (commit {commit}). MIT License, Copyright (c) 2026 Charlie Hills. Adapted for Afritech Sports: shorter description (the Claude app allows 200 characters), Afritech's brand.md and MOTION.md bundled in references/, and the notes below. The instructions after the line are Charlie's, unchanged.
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     (plugin / ".claude-plugin").mkdir(parents=True)
     (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps({
         "name": "afritech-motion",
-        "version": f"1.0.0+{commit}",
+        "version": f"1.1.0+{commit}",
         "description": "Afritech Sports motion system: Charlie Hills' 15 motion-graphics skills (MIT) with Afritech's brand.md and MOTION.md bundled.",
         "author": {"name": "Afritech Sports (adapted from Charlie Hills, MIT)"},
         "license": "MIT",

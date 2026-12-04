@@ -64,8 +64,9 @@ Everything is computed from time `t` in `render(t)`, so every frame comes out th
 - **Cold open:** `#poster` with a push-in, letterbox and blur on the title reveal.
 - **Palette:** `--maroon` (FIFA tournament maroon), `--gold` (now the tournament lime
   #D4F53C) and `--wine`. That is the U-17 event skin. For a non-event video, use the
-  master look in [`MOTION.md`](../../MOTION.md): deep navy #0E1B3F ground, navy #1B2C55,
-  green #16843D as the only accent (#7FD39B for green text on navy). For a client or
+  master look in [`MOTION.md`](../../MOTION.md): logo navy #041448 ground and main colour,
+  blue #006CD2 as the only accent (#7DB8F2 for blue text on navy), Montserrat only. The
+  template's type is Montserrat (4 Dec 2026) in every skin. For a client or
   event, use its `brands/<slug>/MOTION.md`, keeping the Afritech logo end card.
 
 ## Photos

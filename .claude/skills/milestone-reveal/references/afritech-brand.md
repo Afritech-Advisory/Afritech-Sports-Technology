@@ -27,17 +27,19 @@ agents and federations scouting Africa's young players".
 Technical, premium, calm. Decision-grade evidence, never hype.
 
 ## Assets
-- Colours (typed, from the brand rules of 29 Nov 2026): navy #1B2C55 (main),
-  green #16843D (accent), deep navy #0E1B3F (dark grounds), tints #EEF1F7 (page),
-  #E4EAF3 (cards), #EAF4EE (green band). Green text on light #106A30, green text on
-  navy #7FD39B, white text on green buttons.
-- Fonts: Barlow Condensed (display, titles, numbers), Source Sans 3 (body and
-  captions), JetBrains Mono (labels, timestamps, data tags).
+- Colours (settled by Andrew on 3 Dec 2026; no further palette changes): logo navy
+  #041448 (main colour and every dark ground), blue #006CD2 (the one accent: buttons,
+  active state, the number that matters). Tints #EEF1F7 (page), #E4EAF3 (cards),
+  #E6F0FA (blue band). Blue text on light tints #0059AD, blue text on navy #7DB8F2,
+  white text on blue buttons.
+- Fonts: Montserrat only (titles, numbers, body, captions, labels), weights 400 to 800.
+  Never Inter.
 - Logo files: ASK ME. No clean SVG or PNG is in the repos; videos so far crop the
   mark from the live page header (marketing/video-tour-template/assets.py). Every
-  post visual carries the Afritech logo, so ask Andrew for the file before a build.
+  visual carries the Afritech logo, so ask Andrew for the file before a build.
 - The name "Afritech Sports" always appears in the brand colours and font.
 
 ## Never
-Never use orange, teal, gold or blue accents, or plain white or plain black grounds.
+Never use orange, teal, gold or green accents, or plain white or plain black grounds.
+Never change the palette again without Andrew's word (settled 3 Dec 2026).
 Never put an unchecked fact, score or scorer on screen.
