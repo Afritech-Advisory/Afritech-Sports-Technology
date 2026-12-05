@@ -31,6 +31,6 @@ When you have finished, check your own frames against MOTION.md, fix what fails,
 
 - The block above is Charlie Hills' read-first rule from brand-intake (charlie947/motion-graphics-skills, MIT), word for word.
 - Brand (settled by Andrew on 3 Dec 2026, no further palette changes): logo navy #041448, blue #006CD2, Montserrat only (never Inter), the Afritech logo on every visual. Tints, text colours and contrast are in MOTION.md section 1.
-- brand.md and MOTION.md at this repo's root are the Afritech master. A client, club, federation or event gets its own pair in `brands/<slug>/` (brand-intake); the Afritech logo end card stays.
+- brand.md and MOTION.md at this repo's root are the Afritech master. A client, club, federation or event gets its own pair in `brands/<slug>/` (brand-intake). Afritech branding on client work: never on non-sports work; on a sports client's piece only after Andrew's yes for that piece (MOTION.md section 6b).
 - The 15 motion skills live in `.claude/skills/` and load in every Claude Code session here. Rebuild or update them with `python3 skills/motion-graphics/build.py --also ../afritech-sports-cv-desk` (see `skills/motion-graphics/README.md`). Never edit the copies in `.claude/skills/` by hand.
 - afritech-pitch-graphics and `marketing/video-tour-template` read MOTION.md first. Where an older file disagrees with MOTION.md, MOTION.md wins.
