@@ -21,7 +21,7 @@ named look per job:
 | Look | Use it for | Ground |
 |---|---|---|
 | **Master: Afritech navy** | Anything Afritech says about itself: launches, desk and CV tours, milestones, explainers, promos, end cards | Logo navy #041448, or tint #EEF1F7 for light frames |
-| **Event skin** | A tournament or client deliverable (e.g. the U-17 tour in FIFA maroon and lime). Built from that client's own brand-intake in `brands/<slug>/`. The Afritech logo, wordmark and end card stay in Afritech colours | The event's or client's colours |
+| **Event skin** | A tournament or client deliverable (e.g. the U-17 tour in FIFA maroon and lime). Built from that client's own brand-intake in `brands/<slug>/`. No Afritech logo, wordmark or end card unless Andrew says yes for that piece (sports clients only; see section 6b). When he does, they stay in Afritech colours | The event's or client's colours |
 | **Analysis** | Pitch-visualizer match reels: broadcast clip above, 3D pitch below | Logo navy #041448 (the SA v Kenya reel used a near-black ground; new reels move to logo navy) |
 
 ASK ME: Andrew's five reference frames of motion he admires. When they arrive, run
@@ -107,10 +107,21 @@ with its title-loop GIF and end-card still.
 1. Never show a fact, score, scorer, figure or player name that is not in the source
    (dataset, live page or approved fact list). Sample figures carry "illustrative" on screen.
 2. Never use plain black or plain white grounds, or orange, teal, gold or green accents.
-3. Never end without the Afritech logo end card and one action (for example "Book a briefing").
+3. Never end Afritech's own videos without the Afritech logo end card and one action (for example
+   "Book a briefing"). A client's video ends on the client's own card (section 6b).
 4. Never use a voice, accent or language Andrew has not chosen for that video.
 5. Never use footage or event images without the owner's credit on screen and the
    "Not affiliated with or endorsed by <owner>" line on the end card.
+
+## 6b. Afritech branding on client work (Andrew, 5 Dec 2026)
+
+1. Non-sports clients (for example Spring Cleaning Services, a cleaning company): never any Afritech
+   logo, wordmark, end card or "made by Afritech" line, anywhere in the video, Reel, loop or page.
+   The video ends on the client's own card: their logo, their one action, their contact details.
+2. Sports clients (clubs, federations, events): no Afritech branding by default. Ask Andrew first,
+   per piece, as a question card marked "Needs your OK:". Add it only after his yes. Never assume it.
+3. Afritech's own work (launches, desk and CV tours, milestones, promos) always keeps the Afritech
+   end card (section 6, item 3).
 
 ## 7. One example, shot by shot, done right
 

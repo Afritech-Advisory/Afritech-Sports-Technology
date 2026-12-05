@@ -67,7 +67,8 @@ Everything is computed from time `t` in `render(t)`, so every frame comes out th
   master look in [`MOTION.md`](../../MOTION.md): logo navy #041448 ground and main colour,
   blue #006CD2 as the only accent (#7DB8F2 for blue text on navy), Montserrat only. The
   template's type is Montserrat (4 Dec 2026) in every skin. For a client or
-  event, use its `brands/<slug>/MOTION.md`, keeping the Afritech logo end card.
+  event, use its `brands/<slug>/MOTION.md`; the Afritech end card goes on only with Andrew's yes
+  for that piece, and never on non-sports work (MOTION.md section 6b).
 
 ## Photos
 

@@ -9,8 +9,9 @@ Rules:
 1. Afritech's master pair at the repo root stays the default. A client pair is used only
    for that client's deliverable (for example, a Croatian club's video runs in the club's
    colours and gets a Croatian voice, chosen by Andrew).
-2. The Afritech logo, the "Afritech Sports" wordmark and the end card stay in Afritech
-   colours and fonts on every video.
+2. No Afritech logo, wordmark or end card on client work by default (MOTION.md section 6b):
+   never on non-sports work; on a sports client's piece only after Andrew says yes for that piece.
+   When he does, they stay in Afritech colours and fonts.
 3. Borrow a brand's rules, never its marks: no club crest, sponsor or tournament logo
    without the owner's permission, and the "Not affiliated with or endorsed by <owner>"
    line on the end card when the work is independent.
