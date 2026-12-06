@@ -12,7 +12,7 @@ for s in S:
         d=rep.get(tok,tok)
         if tok=="forty-one,": d="41,"
         if skip: words[-1]["t1"]=a0+t1; continue
-        if tok=="Advisory": d="Advisory@afritechsports.com"; skip=True
+        if tok=="Advisory": d="andrewrukidi@gmail.com"; skip=True
         words.append({"t0":a0+t0,"t1":a0+t1,"w":d})
     # chunk
     chunks=[];c=[]
@@ -27,4 +27,4 @@ for s in S:
 total=cur+4.5
 json.dump({"scenes":out,"total":total},open('timeline.json','w'))
 print("total",round(total,2))
-for sc in out: print(sc["id"],round(sc["start"],2),round(sc["end"],2),[ (w["w"],round(w["t0"],2)) for w in sc["words"] if w["w"] in ("clubs,","Senegal","73","Each","what","Every","And","FIFA's","how","book","Email","Advisory@afritechsports.com","We","10")])
+for sc in out: print(sc["id"],round(sc["start"],2),round(sc["end"],2),[ (w["w"],round(w["t0"],2)) for w in sc["words"] if w["w"] in ("clubs,","Senegal","73","Each","what","Every","And","FIFA's","how","book","Email","andrewrukidi@gmail.com","We","10")])
