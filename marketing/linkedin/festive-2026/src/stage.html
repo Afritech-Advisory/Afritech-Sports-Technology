@@ -43,6 +43,8 @@ const NAVY='#041448',BLUE='#006CD2',BLUE_ON_NAVY='#7DB8F2';
 // Festive season themes (Andrew, 11 Dec 2026: brand rules flexible for Christmas). '' = standard brand.
 // b: one Christmas red. d: red, green and gold with warm floodlights and baubles. Text colours pass WCAG AA on navy.
 const THEME=Q.get('theme')||'';
+// Personal banner right-hand panel: 'wrapped' (his Spotify Wrapped card) or 'chart' (the two real milestones). Chips: 'awards' or 'numbers'.
+const PANEL=Q.get('panel')||'wrapped',CHIPS=Q.get('chips')||'awards';
 const XRED='#C8102E',XRED_T='#FF6B7D',XGREEN='#1F8A55',XGREEN_T='#5CC98E',XGOLD='#F4C15D';
 if(THEME){const st=document.createElement('style');st.textContent=THEME==='b'
   ?`.label{color:${XRED_T}}.chip i{background:${XRED}}`
@@ -154,8 +156,16 @@ P['personal-banner']=()=>{const W=1584,H=396;size(W,H);
   <div class="h" style="font-size:60px;margin-top:12px;white-space:nowrap">Deep Dive Into Soccer</div>
   <div class="sub" style="font-size:24px;margin-top:14px;white-space:nowrap">Past 10,000 plays &amp; downloads. <span class="blue">Thank you for listening.</span></div>`;
   const C=el('div','layer');place(C,520,256,740);C.style.display='flex';C.style.gap='8px';
-  ['Growth Spurt','Longform Fave','Highly Recommended'].forEach(s=>chip(s,20,C));
-  const card=el('div','layer card');place(card,1270,36,172,306);card.style.transform='rotate(4deg)';el('img',null,null,card).src='assets/wrapped-2026.jpg';
+  (CHIPS==='numbers'?['5,000 by March','10,000 by Sept','+100% in 6 months']:['Growth Spurt','Longform Fave','Highly Recommended']).forEach(s=>chip(s,20,C));
+  if(PANEL==='chart'){ // only the two real milestones: 5,000 (16 Mar 2026), 10,000 (23 Sep 2026)
+    const m=el('div','layer card');place(m,1262,36,166,306);m.style.background='rgba(255,255,255,.08)';m.style.padding='18px 16px';m.style.boxSizing='border-box';
+    m.innerHTML=`<div class="h" style="font-size:36px;color:${THEME==='b'?XRED_T:BLUE_ON_NAVY}">+100%</div>
+    <div class="small" style="font-size:14px;margin-top:4px;line-height:1.3">plays &amp; downloads,<br>Mar to Sep 2026</div>
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;height:150px;display:flex;align-items:flex-end;gap:14px">
+      <div style="flex:1;text-align:center"><div class="h" style="font-size:18px;margin-bottom:6px">5,000</div><div style="height:58px;background:${BLUE_ON_NAVY};border-radius:6px 6px 0 0"></div><div class="small" style="font-size:13px;margin-top:6px">16 Mar</div></div>
+      <div style="flex:1;text-align:center"><div class="h" style="font-size:18px;margin-bottom:6px">10,000</div><div style="height:116px;background:${BLUE};border-radius:6px 6px 0 0"></div><div class="small" style="font-size:13px;margin-top:6px">23 Sep</div></div>
+    </div>`;
+  } else {const card=el('div','layer card');place(card,1270,36,172,306);card.style.transform='rotate(4deg)';el('img',null,null,card).src='assets/wrapped-2026.jpg';}
   logoPlate(1440,226,124);
   return draw;};
 
