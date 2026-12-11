@@ -18,10 +18,11 @@ html,body{background:#041448;overflow:hidden}
 #stage{position:relative;overflow:hidden;background:#041448;font-family:Montserrat,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 canvas.bg{position:absolute;inset:0}
 .layer{position:absolute;will-change:transform,opacity}
-.label{font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7DB8F2}
+.label{font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#7DB8F2}
 .h{font-weight:800;line-height:.98;letter-spacing:-.01em}
 .sub{font-weight:600;color:#fff}
 .blue{color:#7DB8F2}
+.bn{color:#7DB8F2}
 .chip{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:700;white-space:nowrap}
 .chip i{display:inline-block;border-radius:50%;background:#006CD2;margin-right:.55em;flex:none}
 .plate{background:#EEF1F7;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(2,8,30,.45)}
@@ -154,7 +155,7 @@ P['personal-banner']=()=>{const W=1584,H=396;size(W,H);
   const L=el('div','layer');place(L,520,62,740);
   L.innerHTML=`<div class="label" style="font-size:21px">${LOOP?'Andrew Rukidi · ':''}Merry Christmas · 2026, wrapped</div>
   <div class="h" style="font-size:60px;margin-top:12px;white-space:nowrap">Deep Dive Into Soccer</div>
-  <div class="sub" style="font-size:24px;margin-top:14px;white-space:nowrap">Past 10,000 plays &amp; downloads. <span class="blue">Thank you for listening.</span></div>`;
+  <div class="sub" style="font-size:24px;margin-top:14px;white-space:nowrap">Past 10,000 podcast plays &amp; downloads. <span class="blue">Let's talk 2027.</span></div>`;
   const C=el('div','layer');place(C,520,256,740);C.style.display='flex';C.style.gap='8px';
   (CHIPS==='numbers'?['5,000 by March','10,000 by September','+100% in 6 months']:['Growth Spurt','Longform Fave','Highly Recommended']).forEach(s=>chip(s,18,C));
   if(PANEL==='chart'){ // only the two real milestones: 5,000 (16 Mar 2026), 10,000 (23 Sep 2026)
@@ -182,7 +183,7 @@ P['personal-banner-2027']=()=>{const W=1584,H=396;size(W,H);
 P['company-banner']=()=>{const W=1512,H=256;size(W,H);
   const draw=makeBG(W,H,{seed:5,pitchY:.84,clearText:true,towers:[[.04,.18],[.12,.12],[.82,.12],[.96,.18]],towerScale:.24,strings:[{y0:.02,sag:.18,from:-.02,to:1.02,n:36}],snowDensity:2000,flake:.8,shade:[[0,0],[.18,.4],[.7,.55],[1,.3]]});
   const L=el('div','layer');place(L,280,34,900);
-  L.innerHTML=`<div class="label" style="font-size:19px">Season's greetings from Afritech Sports</div>
+  L.innerHTML=`<div class="label" style="font-size:19px">Season's greetings from <span class="bn">Afritech Sports</span></div>
   <div class="h" style="font-size:54px;margin-top:8px">Book your 2027 briefing</div>
   <div class="sub" style="font-size:21px;margin-top:12px">Scouting, match analysis and tournament desks for African football.<br><span class="blue">andrewrukidi@gmail.com · WhatsApp +254 723 859 787</span></div>`;
   logoPlate(1318,40,150);
@@ -285,7 +286,7 @@ P['company-video']=()=>{const W=1080,H=1350;size(W,H);DUR=17.5;
   ['English','Français','Kiswahili','Português'].forEach(s=>chip(s,26,c4));
   // end card
   const ec=el('div','layer');place(ec,0,0,W,H);
-  ec.innerHTML=`<div class="label" style="position:absolute;left:80px;top:480px;font-size:26px">Afritech Sports</div>
+  ec.innerHTML=`<div class="label" style="position:absolute;left:80px;top:480px;font-size:26px"><span class="bn">Afritech Sports</span></div>
   <div class="h" style="position:absolute;left:80px;top:530px;width:920px;font-size:84px">Plan your 2027<br>with us.</div>
   <div class="btn" style="position:absolute;left:80px;top:770px;font-size:40px;padding:26px 50px">Book a 2027 briefing</div>
   <div class="sub" style="position:absolute;left:80px;top:910px;font-size:32px;line-height:1.45">andrewrukidi@gmail.com<br><span class="blue">WhatsApp +254 723 859 787</span></div>
@@ -324,16 +325,17 @@ P['podcast-chart']=()=>{const W=1080,H=1350;size(W,H);DUR=8;LOOP=8;
     b.val=el('div','layer h');place(b.val,b.x-40,0,BW+80);b.val.style.textAlign='center';b.val.style.fontSize=b.v===10000?'72px':'56px';
     if(b.v!==10000)b.val.style.color=BLUE_ON_NAVY});
   const foot=el('div','layer small');place(foot,80,1150,760);foot.style.fontSize='24px';foot.style.lineHeight='1.4';
-  foot.innerHTML='<span class="blue" style="font-weight:700">Thank you for listening. Merry Christmas.</span><br>Totals reached on each date.<br>Source: Spotify for Creators milestones.';
+  foot.innerHTML='<span class="blue" style="font-weight:700">Merry Christmas. Listen on Spotify and Apple Podcasts.</span><br>Totals reached on each date.<br>Source: Spotify for Creators milestones.';
   logoPlate(870,1150,130);
   return T=>{const t=(T+3)%8;g.fillStyle=NAVY;g.fillRect(0,0,W,H);
     g.fillStyle='rgba(255,255,255,.14)';[0,5000,10000].forEach(v=>g.fillRect(XL,Math.round(yOf(v)),XR-XL,v?2:3));
-    bars.forEach(b=>{const k=t<6.5?outC((t-b.d)/1.9):1-inOut((t-6.5)/1.5);
+    bars.forEach(b=>{const k=t<6.6?outC((t-b.d)/2.2):1-inOut((t-6.6)/1.4);
       const h=(Y0-Y1)*b.v/10000*k;
       if(h>.5){g.fillStyle=b.col;const r=Math.min(14,h);g.beginPath();g.moveTo(b.x,Y0);g.lineTo(b.x,Y0-h+r);g.quadraticCurveTo(b.x,Y0-h,b.x+r,Y0-h);
         g.lineTo(b.x+BW-r,Y0-h);g.quadraticCurveTo(b.x+BW,Y0-h,b.x+BW,Y0-h+r);g.lineTo(b.x+BW,Y0);g.closePath();g.fill()}
       b.val.textContent=b.v.toLocaleString('en-US'); // the real value only, never an in-between number
-      b.val.style.opacity=t<6.5?clamp(((t-b.d)/1.9-.75)/.25):clamp(1-(t-6.5)/.4);b.val.style.top=(Y0-h-(b.v===10000?96:78))+'px'});
+      b.val.style.opacity=t<6.6?clamp(((t-b.d)/2.2-.75)/.25):clamp(1-(t-6.6)/.4);b.val.style.top=(Y0-h-(b.v===10000?96:78))+'px'});
+    const step=Math.round(T*24)%192;const ox=(step*97)%256,oy=(step*57)%256;g.save();g.translate(-ox,-oy);g.fillStyle=g.createPattern(gt,'repeat');g.fillRect(ox,oy,W,H);g.restore();
   }};
 
 // ---------- boot ----------
