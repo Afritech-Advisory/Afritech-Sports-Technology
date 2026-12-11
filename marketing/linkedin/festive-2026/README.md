@@ -53,6 +53,21 @@ company-post.txt, company-first-comment.txt.
 - The night stadium is drawn in code: Unsplash and Pexels block automated downloads, so
   no stock photo was used.
 
+## Christmas look (chosen 11 December 2026)
+
+For the festive season the brand rules are relaxed. Andrew chose look B: one Christmas
+red, #C8102E for fills and #FF6B7D for text on navy (6.4:1 contrast). It is used on the label
+lines, the chip dots and every third string light; everything else stays navy and blue. The
+chips show numbers rather than the Spotify award names (5,000 by March, 10,000 by
+September, +100% in 6 months); the Spotify Wrapped card stays, because creators and
+fans recognise it. This kit goes on the profile (background photo, and Featured under
+About), not in posts. The January 2027 banners stay on the standard brand.
+
+stage.html defaults to look B for every festive piece and to the standard brand for any
+piece with 2027 in its name. Add &theme= to the piece name (blank, b or d) to override,
+&chips=awards for the award names, &panel=chart for a milestone chart in place of the
+Wrapped card. Look D (red, green and gold, warm floodlights, baubles) was the alternative.
+
 ## 8-second loops
 
 The banner loops and the podcast chart repeat every 8 seconds with no jump: snow, sway,
