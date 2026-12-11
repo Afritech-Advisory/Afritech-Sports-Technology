@@ -30,7 +30,10 @@ a matching still banner on each page.
 | company-featured.png | 1200 x 627 | Page post image or Featured | from 12 Dec 2026 |
 | personal-video.mp4 | 1080 x 1350, 17 s, music | Personal post | 12 Dec 2026 |
 | company-video.mp4 | 1080 x 1350, 17.5 s, music | Company page post | 12 Dec 2026 |
-| *-loop.gif | 432 x 540, silent | Comments, DMs, a second post | any time |
+| *-video-loop.gif | 432 x 540, silent | Comments, DMs, a second post | any time |
+| personal-banner-loop.mp4 / .gif | 1584 x 396, 8 s loop (GIF 1056 wide) | Post or Featured; LinkedIn shows only a still banner | from 12 Dec 2026 |
+| company-banner-loop.mp4 / .gif | 1512 x 256, 8 s loop (GIF 1008 wide) | Company page post | from 12 Dec 2026 |
+| podcast-chart.mp4 / .gif | 1080 x 1350, 8 s loop | Personal post or first comment | from 12 Dec 2026 |
 | *-cover.jpg, *-end-card.jpg | 1080 x 1350 | Video thumbnail, stills | with the videos |
 
 Post text and first comments: personal-post.txt, personal-first-comment.txt,
@@ -50,6 +53,18 @@ company-post.txt, company-first-comment.txt.
 - The night stadium is drawn in code: Unsplash and Pexels block automated downloads, so
   no stock photo was used.
 
+## 8-second loops
+
+The banner loops and the podcast chart repeat every 8 seconds with no jump: snow, sway,
+twinkle, floodlight flicker and grain all complete whole cycles in 8 s (the LOOP setting in
+stage.html), so the render at 0 s and at 8 s is pixel-identical. The chart follows the
+animated-chart skill: only the two real values (5,000 and 10,000) are ever shown, the
+labels fade in at their final value and never count, the title and axes never move, and the
+colours are flat (no gradient, glow or grain). Its loop starts on the hold, so the first
+frame, which LinkedIn uses as the poster, shows the full chart. The banner loops keep the
+approved banner look, with its glow and vignette. The 8 s music beds are cut from the
+same tracks (the chart uses "Great Things Start Small" from 0:45).
+
 ## Rebuild
 
 ```
@@ -60,6 +75,7 @@ node render.js frames personal-video /tmp/frames-personal 30
 ```
 
 Pieces: personal-banner, personal-banner-2027, company-banner, company-banner-2027,
-personal-featured, company-featured, personal-video, company-video. Music beds are cut
+personal-featured, company-featured, personal-video, company-video,
+personal-banner-loop, company-banner-loop, podcast-chart. Music beds are cut
 from the tracks above (personal from 0:13, company from 0:16, -16 LUFS).
 Colours, type and timing follow MOTION.md at the repo root.
