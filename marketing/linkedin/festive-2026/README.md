@@ -48,8 +48,10 @@ company-post.txt, company-first-comment.txt.
   (src/assets/desk.png, cvdesk.png). Not affiliated with or endorsed by FIFA.
 - Logo: Andrew's file, 11 December 2026 (src/assets/logo.png). Headshot: cropped from his
   profile photo.
-- Music: "Great Things Start Small" (personal) and "Summer Vibe" (company) by Creepzz,
-  CC BY 4.0, Free Music Archive. Credited on the end cards and in the first comments.
+- Music: the instrumental beds already approved for the ICC 2026 MatchIQ analysis films
+  (Pixabay Content License, no credit required, so none is shown): "Afrobeat Instrumental
+  Summer Groove" by alex-morgan (personal video, personal banner loop, podcast chart) and
+  "Afrobeat Afro Summer" by SolarFLEX (company video, company banner loop).
 - The night stadium is drawn in code: Unsplash and Pexels block automated downloads, so
   no stock photo was used.
 
@@ -78,7 +80,7 @@ labels fade in at their final value and never count, the title and axes never mo
 colours are flat (no gradient, glow or grain). Its loop starts on the hold, so the first
 frame, which LinkedIn uses as the poster, shows the full chart. The banner loops keep the
 approved banner look, with its glow and vignette. The 8 s music beds are cut from the
-same tracks (the chart uses "Great Things Start Small" from 0:45).
+same tracks (the chart uses the alex-morgan track from 0:45).
 
 ## Rebuild
 
@@ -92,5 +94,5 @@ node render.js frames personal-video /tmp/frames-personal 30
 Pieces: personal-banner, personal-banner-2027, company-banner, company-banner-2027,
 personal-featured, company-featured, personal-video, company-video,
 personal-banner-loop, company-banner-loop, podcast-chart. Music beds are cut
-from the tracks above (personal from 0:13, company from 0:16, -16 LUFS).
+from the tracks above (both from 0:20, -16 LUFS).
 Colours, type and timing follow MOTION.md at the repo root.
