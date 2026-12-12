@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afritech Sports festive LinkedIn stage</title>
+<!--
+  One deterministic stage for every festive LinkedIn piece (Dec 2026).
+  Open stage.html?piece=<name>; window.seek(seconds) draws that moment.
+  Colours, type and timing follow MOTION.md (navy #041448, blue #006CD2, Montserrat only).
+-->
+<style>
+@font-face{font-family:Montserrat;font-weight:400;src:url(assets/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:600;src:url(assets/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;src:url(assets/montserrat-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;src:url(assets/montserrat-latin-800-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#041448;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#041448;font-family:Montserrat,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+canvas.bg{position:absolute;inset:0}
+.layer{position:absolute;will-change:transform,opacity}
+.label{font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#7DB8F2}
+.h{font-weight:800;line-height:.98;letter-spacing:-.01em}
+.sub{font-weight:600;color:#fff}
+.blue{color:#7DB8F2}
+.bn{color:#7DB8F2}
+.chip{display:inline-flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:700;white-space:nowrap}
+.chip i{display:inline-block;border-radius:50%;background:#006CD2;margin-right:.55em;flex:none}
+.plate{background:#EEF1F7;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(2,8,30,.45)}
+.plate img{width:100%;height:100%;object-fit:contain}
+.card{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(2,8,30,.55);border:1px solid rgba(255,255,255,.14)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#006CD2;color:#fff;font-weight:800;border-radius:999px;box-shadow:0 14px 34px rgba(2,8,30,.45)}
+.small{font-weight:600;color:rgba(255,255,255,.8)}
+.bar{position:absolute;left:0;right:0;background:#041448;z-index:50}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+// ---------- helpers ----------
+const Q=new URLSearchParams(location.search);
+const PIECE=Q.get('piece')||'personal-video';
+const NAVY='#041448',BLUE='#006CD2',BLUE_ON_NAVY='#7DB8F2';
+// Festive season themes (Andrew, 11 Dec 2026: brand rules flexible for Christmas). '' = standard brand.
+// b: one Christmas red. d: red, green and gold with warm floodlights and baubles. Text colours pass WCAG AA on navy.
+const THEME=Q.has('theme')?Q.get('theme'):(PIECE.includes('2027')?'':'b');
+// Personal banner right-hand panel: 'wrapped' (his Spotify Wrapped card) or 'chart' (the two real milestones). Chips: 'awards' or 'numbers'.
+const PANEL=Q.get('panel')||'wrapped',CHIPS=Q.get('chips')||'numbers';
+const XRED='#C8102E',XRED_T='#FF6B7D',XGREEN='#1F8A55',XGREEN_T='#5CC98E',XGOLD='#F4C15D';
+if(THEME){const st=document.createElement('style');st.textContent=THEME==='b'
+  ?`.label{color:${XRED_T}}.chip i{background:${XRED}}`
+  :`.label{color:${XGOLD}}.chip:nth-child(3n+1) i{background:${XRED}}.chip:nth-child(3n+2) i{background:${XGREEN_T}}.chip:nth-child(3n) i{background:${XGOLD}}`;document.head.appendChild(st)}
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const outC=x=>1-Math.pow(1-clamp(x),3);
+const inOut=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function el(tag,cls,html,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;(parent||stage).appendChild(e);return e}
+function place(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';if(w!=null)e.style.width=w+'px';if(h!=null)e.style.height=h+'px';return e}
+// MOTION.md entrance: rise 60 px (scaled) and fade over 0.7 s; exit fade 0.5 s
+function rise(e,t,tin,tout,dist=60){const a=outC((t-tin)/.7);let o=a;if(tout!=null)o*=1-clamp((t-tout)/.5);e.style.opacity=o;e.style.transform=`translateY(${(1-a)*dist}px)`}
+const stage=document.getElementById('stage');
+var LOOP=0; // seconds; when set, every moving part repeats exactly every LOOP seconds
+const TAU=Math.PI*2;
+
+// ---------- the floodlit night (canvas, drawn from time alone) ----------
+function makeBG(W,H,opt={}){
+  const c=el('canvas','bg');c.width=W;c.height=H;const g=c.getContext('2d');
+  const R=rng(opt.seed||7);
+  const flakes=[];const nF=opt.snow===false?0:Math.round(W*H/(opt.snowDensity||5200));
+  for(let i=0;i<nF;i++)flakes.push({x:R()*W,y:R()*H,r:.6+R()*2.4*(opt.flake||1),sp:(18+R()*46)*(opt.speed||1),amp:6+R()*18,ph:R()*6.28,a:.25+R()*.6});
+  if(LOOP)for(const f of flakes){f.sp=(H+20)/LOOP}
+  // grain tile, stepped at 24 fps
+  const gt=document.createElement('canvas');gt.width=gt.height=256;const gg=gt.getContext('2d');const id=gg.createImageData(256,256);
+  for(let i=0;i<id.data.length;i+=4){const v=R()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=14}
+  gg.putImageData(id,0,0);
+  const towers=opt.towers||[[.08,.10],[.34,.04],[.66,.04],[.92,.10]];
+  const bulbs=opt.bulbs===false?[]:(opt.strings||[{y0:.06,sag:.10,from:-.02,to:1.02,n:Math.round(W/46)}]);
+  let clearRects=null;
+  function draw(t){
+    g.globalCompositeOperation='source-over';g.globalAlpha=1;
+    g.fillStyle=NAVY;g.fillRect(0,0,W,H);
+    // sky glow
+    let rg=g.createRadialGradient(W*.5,H*(opt.glowY??.15),0,W*.5,H*(opt.glowY??.15),Math.max(W,H)*.75);
+    rg.addColorStop(0,'rgba(0,108,210,.38)');rg.addColorStop(.5,'rgba(0,108,210,.10)');rg.addColorStop(1,'rgba(0,108,210,0)');
+    g.fillStyle=rg;g.fillRect(0,0,W,H);
+    // pitch in perspective
+    const py=H*(opt.pitchY??.70);
+    if(opt.pitch!==false){
+      g.save();g.beginPath();g.moveTo(-W*.15,H);g.lineTo(W*.12,py);g.lineTo(W*.88,py);g.lineTo(W*1.15,H);g.closePath();g.clip();
+      for(let k=0;k<14;k++){const a=k/14,b=(k+1)/14;const y1=py+(H-py)*Math.pow(a,1.6),y2=py+(H-py)*Math.pow(b,1.6);
+        g.fillStyle=k%2?'rgba(255,255,255,.035)':'rgba(0,108,210,.07)';g.fillRect(0,y1,W,y2-y1)}
+      g.restore();
+      g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=Math.max(1.5,W/900);
+      g.beginPath();g.moveTo(W*.12,py);g.lineTo(W*.88,py);g.stroke();
+      g.beginPath();g.moveTo(W*.5,py);g.lineTo(W*.5,H);g.stroke();
+      g.beginPath();g.ellipse(W*.5,py+(H-py)*.55,W*.17,(H-py)*.26,0,0,6.283);g.stroke();
+      // stands silhouette above the pitch line
+      g.fillStyle='rgba(1,8,34,.55)';g.fillRect(0,py-H*.035,W,H*.035);
+      const sr=rng(11);for(let x=0;x<W;x+=W/220){g.fillStyle=`rgba(125,184,242,${.05+sr()*.12})`;g.fillRect(x,py-H*.03+sr()*H*.02,W/480,W/480)}
+    }
+    // floodlight beams and towers
+    for(const [tx,ty] of towers){const x=W*tx,y=H*ty;const s=Math.min(W,H)*(opt.towerScale||.11);
+      const flick=.85+.15*Math.sin(t*(LOOP?TAU*2/LOOP:1.7)+tx*9);
+      g.save();g.globalCompositeOperation='lighter';
+      const lg=g.createLinearGradient(x,y,x,py);const BC=THEME==='d'?'244,193,93':'125,184,242';lg.addColorStop(0,`rgba(${BC},${.16*flick})`);lg.addColorStop(1,`rgba(${BC},0)`);
+      g.fillStyle=lg;g.beginPath();g.moveTo(x-s*.35,y);g.lineTo(x+s*.35,y);g.lineTo(x+(W*.5-x)*.6+s*2.2,py);g.lineTo(x+(W*.5-x)*.6-s*2.2,py);g.closePath();g.fill();
+      // lamp head: 3 x 4 grid of lamps with glow
+      const gw=s*.62,gh=s*.36;
+      const hg=g.createRadialGradient(x,y,0,x,y,s*1.3);hg.addColorStop(0,`rgba(255,255,255,${.55*flick})`);hg.addColorStop(.25,`rgba(125,184,242,${.28*flick})`);hg.addColorStop(1,'rgba(125,184,242,0)');
+      g.fillStyle=hg;g.fillRect(x-s*1.4,y-s*1.4,s*2.8,s*2.8);
+      for(let r=0;r<3;r++)for(let q=0;q<4;q++){g.fillStyle=`rgba(255,255,255,${.85*flick})`;g.beginPath();g.arc(x-gw/2+gw*(q+.5)/4,y-gh/2+gh*(r+.5)/3,s*.045,0,6.283);g.fill()}
+      g.restore();
+      if(opt.mast!==false){g.strokeStyle='rgba(125,184,242,.18)';g.lineWidth=Math.max(1,s*.04);g.beginPath();g.moveTo(x,y+gh*.6);g.lineTo(x,py-H*.035);g.stroke()}
+    }
+    // string lights (festive, brand colours only)
+    if(opt.festive!==false)for(const sdef of bulbs){const n=sdef.n;g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=Math.max(1,W/1400);g.beginPath();
+      const pts=[];for(let i=0;i<=n;i++){const u=i/n;const x=W*(sdef.from+(sdef.to-sdef.from)*u);const y=H*sdef.y0+H*sdef.sag*(1-Math.pow(2*u-1,2))+Math.sin(u*31)*H*.006;pts.push([x,y]);i?g.lineTo(x,y):g.moveTo(x,y)}
+      g.stroke();
+      const cols=THEME==='b'?[[255,255,255],[200,16,46],[125,184,242]]:THEME==='d'?[[200,16,46],[31,138,85],[244,193,93],[255,255,255]]:[[255,255,255],[125,184,242],[0,108,210]];
+      pts.forEach(([x,y],i)=>{if(i%1)return;const c=cols[i%cols.length];const tw=.45+.55*(.5+.5*Math.sin(t*(LOOP?TAU*3/LOOP:2.3)+i*1.9));const r=Math.max(2.2,W/560)*(opt.bulb||1);
+        g.save();g.globalCompositeOperation='lighter';const bg=g.createRadialGradient(x,y+r,0,x,y+r,r*6);bg.addColorStop(0,`rgba(${c},${.55*tw})`);bg.addColorStop(1,`rgba(${c},0)`);
+        g.fillStyle=bg;g.fillRect(x-r*6,y-r*5,r*12,r*12);g.restore();
+        g.fillStyle=`rgba(${c},${.55+.45*tw})`;g.beginPath();g.ellipse(x,y+r*1.2,r*.8,r*1.15,0,0,6.283);g.fill()});
+    }
+    if(THEME==='d'&&opt.baubles)for(const [bx,bd,br,bc] of opt.baubles){const x=W*bx,yb=H*bd,r=H*br,sw=Math.sin(t*(LOOP?TAU/LOOP:.9)+bx*20)*.03;
+      g.save();g.translate(x,0);g.rotate(sw);g.strokeStyle='rgba(244,193,93,.7)';g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(0,yb-r);g.stroke();
+      g.fillStyle=XGOLD;g.fillRect(-r*.28,yb-r*1.12,r*.56,r*.26);
+      const bgr=g.createRadialGradient(-r*.35,yb-r*.35,r*.1,0,yb,r);bgr.addColorStop(0,'rgba(255,255,255,.85)');bgr.addColorStop(.3,bc);bgr.addColorStop(1,bc);
+      g.fillStyle=bgr;g.beginPath();g.arc(0,yb,r,0,6.283);g.fill();g.fillStyle='rgba(4,20,72,.28)';g.beginPath();g.arc(r*.25,yb+r*.25,r*.78,0,6.283);g.fill();g.restore()}
+    // snow; on banners, flakes fade out within 18 px of any line of text so none sits among the letters
+    if(opt.clearText&&!clearRects){clearRects=[];const sb=stage.getBoundingClientRect();const tw=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT);
+      for(let n;(n=tw.nextNode());){if(!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);
+        for(const q of r.getClientRects())clearRects.push([q.left-sb.left,q.top-sb.top,q.right-sb.left,q.bottom-sb.top])}}
+    if(opt.festive!==false)for(const f of flakes){const y=((f.y+f.sp*t)%(H+20))-10;const x=(f.x+Math.sin(t*(LOOP?TAU/LOOP:.7)+f.ph)*f.amp+W)%W;
+      let fa=f.a;if(clearRects)for(const [l,tp,rr,bt] of clearRects){const dx=Math.max(l-x,0,x-rr),dy=Math.max(tp-y,0,y-bt);fa*=clamp((Math.hypot(dx,dy)-f.r-4)/14)}
+      if(fa<=.01)continue;g.fillStyle=`rgba(255,255,255,${fa})`;g.beginPath();g.arc(x,y,f.r,0,6.283);g.fill()}
+    // vignette
+    rg=g.createRadialGradient(W*.5,H*.5,Math.min(W,H)*.35,W*.5,H*.5,Math.max(W,H)*.78);
+    rg.addColorStop(0,'rgba(2,8,34,0)');rg.addColorStop(1,'rgba(2,8,34,.55)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+    if(opt.shade){const sg=g.createLinearGradient(0,0,W,0);for(const [p,a] of opt.shade)sg.addColorStop(p,`rgba(4,20,72,${a})`);g.fillStyle=sg;g.fillRect(0,0,W,H)}
+    // grain at 24 fps
+    const step=LOOP?Math.round(t*24)%Math.round(LOOP*24):Math.floor(t*24);const ox=(step*97)%256,oy=(step*57)%256;g.save();g.translate(-ox,-oy);g.fillStyle=g.createPattern(gt,'repeat');g.fillRect(ox,oy,W,H);g.restore();
+  }
+  return draw;
+}
+function logoPlate(x,y,s,parent){const p=el('div','layer plate','',parent);place(p,x,y,s,s);p.style.padding=(s*.07)+'px';el('img',null,null,p).src='assets/logo.png';return p}
+function chip(txt,fs,parent){const c=el('span','chip',`<i style="width:${fs*.42}px;height:${fs*.42}px"></i>${txt}`,parent);c.style.fontSize=fs+'px';c.style.padding=`${fs*.5}px ${fs*.9}px`;return c}
+
+// ---------- pieces ----------
+const P={};
+
+// Personal banner 1584 x 396. LinkedIn covers the lower left with the profile photo, so copy sits right of x 520.
+P['personal-banner']=()=>{const W=1584,H=396;size(W,H);
+  const draw=makeBG(W,H,{baubles:[[.175,.22,.055,XRED],[.235,.36,.07,XGOLD],[.29,.18,.045,XGREEN]],snowDensity:THEME==='d'?1800:2600,seed:3,pitchY:.80,clearText:true,towers:[[.05,.16],[.22,.10],[.84,.10],[.97,.16]],towerScale:.20,strings:[{y0:.02,sag:.16,from:-.02,to:1.02,n:34}],shade:[[0,.0],[.30,.35],[.75,.55],[1,.35]]});
+  const L=el('div','layer');place(L,520,62,740);
+  L.innerHTML=`<div class="label" style="font-size:21px">${LOOP?'Andrew Rukidi · ':''}Merry Christmas · 2026, wrapped</div>
+  <div class="h" style="font-size:60px;margin-top:12px;white-space:nowrap">Deep Dive Into Soccer</div>
+  <div class="sub" style="font-size:24px;margin-top:14px;white-space:nowrap">Past 10,000 podcast plays &amp; downloads. <span class="blue">Let's talk 2027.</span></div>`;
+  const C=el('div','layer');place(C,520,256,740);C.style.display='flex';C.style.gap='8px';
+  (CHIPS==='numbers'?['5,000 by March','10,000 by September','+100% in 6 months']:['Growth Spurt','Longform Fave','Highly Recommended']).forEach(s=>chip(s,18,C));
+  if(PANEL==='chart'){ // only the two real milestones: 5,000 (16 Mar 2026), 10,000 (23 Sep 2026)
+    const m=el('div','layer card');place(m,1262,36,166,306);m.style.background='rgba(255,255,255,.08)';m.style.padding='18px 16px';m.style.boxSizing='border-box';
+    m.innerHTML=`<div class="h" style="font-size:36px;color:${THEME==='b'?XRED_T:BLUE_ON_NAVY}">+100%</div>
+    <div class="small" style="font-size:14px;margin-top:4px;line-height:1.3">plays &amp; downloads,<br>Mar to Sep 2026</div>
+    <div style="position:absolute;left:16px;right:16px;bottom:16px;height:150px;display:flex;align-items:flex-end;gap:14px">
+      <div style="flex:1;text-align:center"><div class="h" style="font-size:18px;margin-bottom:6px">5,000</div><div style="height:58px;background:${BLUE_ON_NAVY};border-radius:6px 6px 0 0"></div><div class="small" style="font-size:13px;margin-top:6px">16 Mar</div></div>
+      <div style="flex:1;text-align:center"><div class="h" style="font-size:18px;margin-bottom:6px">10,000</div><div style="height:116px;background:${BLUE};border-radius:6px 6px 0 0"></div><div class="small" style="font-size:13px;margin-top:6px">23 Sep</div></div>
+    </div>`;
+  } else {const card=el('div','layer card');place(card,1270,36,172,306);card.style.transform='rotate(4deg)';el('img',null,null,card).src='assets/wrapped-2026.jpg';}
+  logoPlate(1440,226,124);
+  return draw;};
+
+P['personal-banner-2027']=()=>{const W=1584,H=396;size(W,H);
+  const draw=makeBG(W,H,{seed:3,clearText:true,festive:false,pitchY:.80,towers:[[.05,.16],[.22,.10],[.84,.10],[.97,.16]],towerScale:.20,shade:[[0,0],[.30,.35],[.75,.55],[1,.35]]});
+  const L=el('div','layer');place(L,520,66,860);
+  L.innerHTML=`<div class="label" style="font-size:22px">2027 season · Andrew Rukidi</div>
+  <div class="h" style="font-size:50px;margin-top:12px;white-space:nowrap">Football scouting, recruitment<br>and match analysis</div>
+  <div class="sub" style="font-size:24px;margin-top:16px;white-space:nowrap">For African clubs and academies. <span class="blue">Host, Deep Dive Into Soccer podcast.</span></div>`;
+  logoPlate(1420,140,128);
+  return draw;};
+
+// Company cover 1512 x 256 (same 5.9:1 shape as the old 1128 x 191, so one file works at both sizes).
+P['company-banner']=()=>{const W=1512,H=256;size(W,H);
+  const draw=makeBG(W,H,{seed:5,pitchY:.84,clearText:true,towers:[[.04,.18],[.12,.12],[.82,.12],[.96,.18]],towerScale:.24,strings:[{y0:.02,sag:.18,from:-.02,to:1.02,n:36}],snowDensity:2000,flake:.8,shade:[[0,0],[.18,.4],[.7,.55],[1,.3]]});
+  const L=el('div','layer');place(L,280,34,900);
+  L.innerHTML=`<div class="label" style="font-size:19px">Season's greetings from <span class="bn">Afritech Sports</span></div>
+  <div class="h" style="font-size:54px;margin-top:8px">Book your 2027 briefing</div>
+  <div class="sub" style="font-size:21px;margin-top:12px">Scouting, match analysis and tournament desks for African football.<br><span class="blue">andrewrukidi@gmail.com · WhatsApp +254 723 859 787</span></div>`;
+  logoPlate(1318,40,150);
+  return draw;};
+
+P['company-banner-2027']=()=>{const W=1512,H=256;size(W,H);
+  const draw=makeBG(W,H,{seed:5,clearText:true,festive:false,pitchY:.84,towers:[[.04,.18],[.12,.12],[.82,.12],[.96,.18]],towerScale:.24,shade:[[0,0],[.18,.4],[.7,.55],[1,.3]]});
+  const L=el('div','layer');place(L,280,38,960);
+  L.innerHTML=`<div class="label" style="font-size:19px">Afritech Sports · 2027</div>
+  <div class="h" style="font-size:44px;margin-top:8px">Scouting, match analysis and affordable<br>EPTS, GPS and ICMT technology</div>
+  <div class="sub" style="font-size:21px;margin-top:12px">For African clubs and academies. <span class="blue">Book a 2027 briefing: andrewrukidi@gmail.com</span></div>`;
+  logoPlate(1318,40,150);
+  return draw;};
+
+// Featured cards 1200 x 627
+P['personal-featured']=()=>{const W=1200,H=627;size(W,H);
+  const draw=makeBG(W,H,{seed:9,pitchY:.80,towers:[[.10,.10],[.90,.10]],towerScale:.14,strings:[{y0:.03,sag:.08,from:-.02,to:1.02,n:26}],snowDensity:3000,shade:[[0,.55],[.6,.4],[1,.1]]});
+  const L=el('div','layer');place(L,64,96,640);
+  L.innerHTML=`<div class="label" style="font-size:24px">Podcast · 2026 Wrapped</div>
+  <div class="h" style="font-size:74px;margin-top:16px">Deep Dive<br>Into Soccer</div>
+  <div class="sub" style="font-size:30px;margin-top:22px;line-height:1.3">Past 10,000 plays &amp; downloads.<br><span class="blue">Listen on Apple Podcasts and Spotify.</span></div>`;
+  const C=el('div','layer');place(C,64,470,640);C.style.display='flex';C.style.flexWrap='wrap';C.style.gap='12px';
+  (CHIPS==='numbers'?['5,000 by March','10,000 by September','+100% in 6 months']:['Growth Spurt 2026','Longform Fave 2026','Highly Recommended 2026']).forEach(s=>chip(s,20,C));
+  const card=el('div','layer card');place(card,780,70,250,444);card.style.transform='rotate(4deg)';el('img',null,null,card).src='assets/wrapped-2026.jpg';
+  logoPlate(1040,470,120);
+  return draw;};
+
+P['company-featured']=()=>{const W=1200,H=627;size(W,H);
+  const draw=makeBG(W,H,{seed:13,pitchY:.80,towers:[[.10,.10],[.90,.10]],towerScale:.14,strings:[{y0:.03,sag:.08,from:-.02,to:1.02,n:26}],snowDensity:3000,shade:[[0,.55],[.6,.4],[1,.1]]});
+  const L=el('div','layer');place(L,64,84,560);
+  L.innerHTML=`<div class="label" style="font-size:24px">Season's greetings</div>
+  <div class="h" style="font-size:70px;margin-top:16px">Book your<br>2027 briefing</div>
+  <div class="sub" style="font-size:27px;margin-top:22px;line-height:1.35">Scouting, match analysis and tournament desks for African clubs, academies, agents and federations.</div>`;
+  const b=el('div','layer btn','Book a briefing');place(b,64,476);b.style.fontSize='26px';b.style.padding='18px 34px';
+  const c1=el('div','layer card');place(c1,628,96,250,230);c1.style.transform='rotate(-4deg)';el('img',null,null,c1).src='assets/desk-top.png';
+  const c2=el('div','layer card');place(c2,860,100,215,430);c2.style.transform='rotate(4deg)';el('img',null,null,c2).src='assets/cvdesk.png';
+  logoPlate(1052,488,112);
+  return draw;};
+
+// ---------- videos 1080 x 1350, 30 fps ----------
+function letterbox(W,H){const a=el('div','bar');const b=el('div','bar');a.style.top=0;b.style.bottom=0;
+  return t=>{const h=H*.12*(1-inOut(t/1.5));a.style.height=h+'px';b.style.height=h+'px'}}
+
+P['personal-video']=()=>{const W=1080,H=1350;size(W,H);DUR=17;
+  const draw=makeBG(W,H,{seed:21,pitchY:.74,towerScale:.10,strings:[{y0:.05,sag:.07,from:-.02,to:1.02,n:22},{y0:.12,sag:.05,from:-.02,to:1.02,n:18}],snowDensity:4200,flake:1.3,speed:1.2});
+  const lb=letterbox(W,H);
+  const s1a=place(el('div','layer label','Merry Christmas'),80,370);s1a.style.fontSize='26px';
+  const s1b=place(el('div','layer h','Deep Dive<br>Into Soccer.'),80,420,920);s1b.style.fontSize='104px';
+  const s1c=place(el('div','layer h blue','2026, wrapped.'),80,640,920);s1c.style.fontSize='92px';
+  const s1d=place(el('div','layer sub','Thank you to every coach, scout, analyst and fan who listened this year.'),80,800,900);s1d.style.fontSize='40px';s1d.style.lineHeight='1.3';
+  // scene 2: the number
+  const s2a=place(el('div','layer label','Plays and downloads · 2026 milestones'),80,300);s2a.style.fontSize='26px';
+  const ringW=600;const ring=el('div','layer');place(ring,(W-ringW)/2,360,ringW,ringW);
+  ring.innerHTML=`<svg width="${ringW}" height="${ringW}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="${BLUE}" stroke-width="5" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg>`;
+  const num=place(el('div','layer h',''),0,598,W);num.style.fontSize='118px';num.style.textAlign='center';
+  const s2b=place(el('div','layer sub','5,000 by 16 March.<br><span class="blue">10,000 by 23 September.</span>'),80,960,920);s2b.style.fontSize='44px';s2b.style.top='1010px';s2b.style.lineHeight='1.3';s2b.style.textAlign='center';
+  // scene 3: Wrapped accolades
+  const s3a=place(el('div','layer label','Spotify for Creators · 2026 Wrapped'),80,200);s3a.style.fontSize='26px';
+  const s3card=el('div','layer card');place(s3card,600,300,380,676);el('img',null,null,s3card).src='assets/wrapped-2026.jpg';
+  const accItems=CHIPS==='numbers'?[['+100%','in 6 months'],['10,000','plays and downloads'],['5,000 to 10,000','March to September']]:[['Growth Spurt','2026'],['Longform Fave','2026'],['Highly Recommended','2026']];
+  const acc=accItems.map(([a,b],i)=>{const e=place(el('div','layer'),80,330+i*190,500);e.innerHTML=`<div class="h" style="font-size:${a.length>8?52:72}px">${a}</div><div class="label" style="font-size:24px;margin-top:10px">${b}</div>`;return e});
+  // end card
+  const ec=el('div','layer');place(ec,0,0,W,H);
+  ec.innerHTML=`<img src="assets/headshot.png" style="position:absolute;left:80px;top:230px;width:220px;height:220px;border-radius:50%;border:4px solid ${BLUE}">
+  <div style="position:absolute;left:80px;top:490px;width:920px"><div class="h" style="font-size:72px">Let's talk 2027<br>football.</div>
+  <div class="sub" style="font-size:40px;margin-top:26px">Andrew Rukidi<br><span class="blue" style="font-size:32px">Director of Advisory Services, Afritech Sports<br>Host, Deep Dive Into Soccer</span></div></div>
+  <div class="btn" style="position:absolute;left:80px;top:930px;font-size:36px;padding:24px 44px">DM me on LinkedIn</div>
+  <div class="small" style="position:absolute;left:80px;top:1150px;width:960px;font-size:26px;line-height:1.4">Accolades: Spotify for Creators 2026 Wrapped.<br>Not affiliated with or endorsed by Spotify.</div>`;
+  const ecLogo=logoPlate(850,900,150,ec);
+  return t=>{draw(t);lb(t);
+    [s1a,s1b,s1c,s1d].forEach((e,i)=>rise(e,t,[0.3,1.2,1.6,2.2][i],5.4));
+    rise(s2a,t,5.9,9.6);rise(ring,t,6.0,9.6,0);rise(num,t,6.0,9.6,0);rise(s2b,t,7.8,9.6);
+    const k=outC((t-6.2)/1.8);num.textContent=Math.round(10000*k).toLocaleString('en-US');
+    document.getElementById('arc').setAttribute('stroke-dashoffset',276.46*(1-k));
+    rise(s3a,t,10.0,13.4);rise(s3card,t,10.1,13.4,0);
+    const sc=outC((t-10.1)/.9);s3card.style.transform=`translateX(${(1-sc)*120}px) rotate(${4*sc}deg)`;
+    acc.forEach((e,i)=>rise(e,t,10.5+i*.35,13.4));
+    ec.style.opacity=clamp((t-13.6)/.6);
+  }};
+
+P['company-video']=()=>{const W=1080,H=1350;size(W,H);DUR=17.5;
+  const draw=makeBG(W,H,{seed:33,pitchY:.74,towerScale:.10,strings:[{y0:.05,sag:.07,from:-.02,to:1.02,n:22},{y0:.12,sag:.05,from:-.02,to:1.02,n:18}],snowDensity:4200,flake:1.3,speed:1.2});
+  const lb=letterbox(W,H);
+  const a1=place(el('div','layer label',"Season's greetings"),80,370);a1.style.fontSize='26px';
+  const a2=place(el('div','layer h','From all of us<br>at <span class="blue">Afritech Sports.</span>'),80,420,940);a2.style.fontSize='96px';
+  const a3=place(el('div','layer sub','For the clubs, academies, agents and federations who build African football.'),80,670,900);a3.style.fontSize='40px';a3.style.lineHeight='1.3';
+  const lp1=logoPlate(80,880,200);
+  // scene 2: live on the desk
+  const b1=place(el('div','layer label','On our desks, December 2026'),80,170);b1.style.fontSize='26px';
+  const b2=place(el('div','layer h','Every African squad,<br>every match.'),80,215,940);b2.style.fontSize='64px';
+  const cd1=el('div','layer card');place(cd1,80,470,440,404);el('img',null,null,cd1).src='assets/desk-top.png';
+  const cd2=el('div','layer card');place(cd2,560,470,440,700);el('img',null,null,cd2).src='assets/cvdesk.png';
+  const cap1=place(el('div','layer sub','<span class="blue">Tournament Desk</span><br>FIFA U-17 World Cup Qatar 2026 and FIFA Intercontinental Cup 2026'),80,920,440);cap1.style.fontSize='24px';cap1.style.lineHeight='1.35';
+  const cap2=place(el('div','layer sub','<span class="blue">CV Desk</span><br>Football CVs for players, coaches, scouts and analysts'),560,1200,440);cap2.style.fontSize='24px';cap2.style.lineHeight='1.35';
+  // scene 3: 2027
+  const c1=place(el('div','layer label','Next season'),80,300);c1.style.fontSize='26px';
+  const c2=place(el('div','layer h','2027 kicks<br>off <span class="blue">now.</span>'),80,350,940);c2.style.fontSize='120px';
+  const c3=place(el('div','layer sub','Scouting, match analysis and affordable EPTS, GPS and ICMT technology for African clubs and academies.'),80,650,900);c3.style.fontSize='40px';c3.style.lineHeight='1.3';
+  const c4=el('div','layer');place(c4,80,900,920);c4.style.display='flex';c4.style.flexWrap='wrap';c4.style.gap='14px';
+  ['English','Français','Kiswahili','Português'].forEach(s=>chip(s,26,c4));
+  // end card
+  const ec=el('div','layer');place(ec,0,0,W,H);
+  ec.innerHTML=`<div class="label" style="position:absolute;left:80px;top:480px;font-size:26px"><span class="bn">Afritech Sports</span></div>
+  <div class="h" style="position:absolute;left:80px;top:530px;width:920px;font-size:84px">Plan your 2027<br>with us.</div>
+  <div class="btn" style="position:absolute;left:80px;top:770px;font-size:40px;padding:26px 50px">Book a 2027 briefing</div>
+  <div class="sub" style="position:absolute;left:80px;top:910px;font-size:32px;line-height:1.45">andrewrukidi@gmail.com<br><span class="blue">WhatsApp +254 723 859 787</span></div>
+  <div class="small" style="position:absolute;left:80px;top:1190px;width:900px;font-size:26px;line-height:1.4">Not affiliated with or endorsed by FIFA.</div>`;
+  const ecLogo=logoPlate(80,190,250,ec);
+  return t=>{draw(t);lb(t);
+    [a1,a2,a3].forEach((e,i)=>rise(e,t,[0.3,1.2,1.8][i],5.6));rise(lp1,t,2.4,5.6);
+    rise(b1,t,6.0,10.0);rise(b2,t,6.2,10.0);
+    [[cd1,6.6],[cd2,6.95]].forEach(([e,ti])=>{rise(e,t,ti,10.0,90);e.style.transform+=` rotate(${e===cd1?-2:2}deg)`});
+    rise(cap1,t,7.3,10.0);rise(cap2,t,7.6,10.0);
+    rise(c1,t,10.6,13.8);rise(c2,t,10.8,13.8);rise(c3,t,11.2,13.8);rise(c4,t,11.6,13.8);
+    ec.style.opacity=clamp((t-14.0)/.6);
+  }};
+
+
+// ---------- 8 s seamless loops (Charlie Hills' animated-chart method: one clock, last frame = first) ----------
+P['personal-banner-loop']=()=>{LOOP=8;const d=P['personal-banner']();DUR=8;return d};
+P['company-banner-loop']=()=>{LOOP=8;const d=P['company-banner']();DUR=8;return d};
+
+// Animated chart: Deep Dive Into Soccer milestones. Two values only, from Andrew's banner.
+// Flat navy, no gradients, no glow. Start (empty) > change (bars grow) > hold > return (bars ease back).
+P['podcast-chart']=()=>{const W=1080,H=1350;size(W,H);DUR=8;LOOP=8;
+  const c=el('canvas','bg');c.width=W;c.height=H;const g=c.getContext('2d');
+  const R=rng(41);const gt=document.createElement('canvas');gt.width=gt.height=256;const gg=gt.getContext('2d');const id=gg.createImageData(256,256);
+  for(let i=0;i<id.data.length;i+=4){const v=R()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=10}gg.putImageData(id,0,0);
+  const head=el('div','layer');place(head,80,92,920);
+  head.innerHTML=`<div class="label" style="font-size:26px">Deep Dive Into Soccer · podcast milestones</div>
+  <div class="h" style="font-size:80px;margin-top:18px;white-space:nowrap">5,000 to <span class="blue">10,000</span><br>plays &amp; downloads</div>`;
+  const Y0=1060,Y1=520,XL=200,XR=1000;const yOf=v=>Y0-(Y0-Y1)*v/10000;
+  [[0,'0'],[5000,'5,000'],[10000,'10,000']].forEach(([v,l])=>{const e=el('div','layer');place(e,40,yOf(v)-16,140);e.style.textAlign='right';
+    e.innerHTML=`<span style="font-weight:600;font-size:24px;color:rgba(255,255,255,.75)">${l}</span>`});
+  const bars=[{lab:'16 March 2026',v:5000,x:300,d:0,col:BLUE_ON_NAVY},{lab:'23 September 2026',v:10000,x:640,d:0,col:BLUE}];
+  const BW=260;
+  bars.forEach(b=>{const l=el('div','layer');place(l,b.x-30,Y0+22,BW+60);l.style.textAlign='center';
+    l.innerHTML=`<span style="font-weight:700;font-size:28px">${b.lab}</span>`;
+    b.val=el('div','layer h');place(b.val,b.x-40,0,BW+80);b.val.style.textAlign='center';b.val.style.fontSize=b.v===10000?'72px':'56px';
+    if(b.v!==10000)b.val.style.color=BLUE_ON_NAVY});
+  const foot=el('div','layer small');place(foot,80,1150,760);foot.style.fontSize='24px';foot.style.lineHeight='1.4';
+  foot.innerHTML='<span class="blue" style="font-weight:700">Merry Christmas. Listen on Spotify and Apple Podcasts.</span><br>Totals reached on each date.<br>Source: Spotify for Creators milestones.';
+  logoPlate(870,1150,130);
+  return T=>{const t=(T+3)%8;g.fillStyle=NAVY;g.fillRect(0,0,W,H);
+    g.fillStyle='rgba(255,255,255,.14)';[0,5000,10000].forEach(v=>g.fillRect(XL,Math.round(yOf(v)),XR-XL,v?2:3));
+    bars.forEach(b=>{const k=t<6.6?outC((t-b.d)/2.2):1-inOut((t-6.6)/1.4);
+      const h=(Y0-Y1)*b.v/10000*k;
+      if(h>.5){g.fillStyle=b.col;const r=Math.min(14,h);g.beginPath();g.moveTo(b.x,Y0);g.lineTo(b.x,Y0-h+r);g.quadraticCurveTo(b.x,Y0-h,b.x+r,Y0-h);
+        g.lineTo(b.x+BW-r,Y0-h);g.quadraticCurveTo(b.x+BW,Y0-h,b.x+BW,Y0-h+r);g.lineTo(b.x+BW,Y0);g.closePath();g.fill()}
+      b.val.textContent=b.v.toLocaleString('en-US'); // the real value only, never an in-between number
+      b.val.style.opacity=t<6.6?clamp(((t-b.d)/2.2-.75)/.25):clamp(1-(t-6.6)/.4);b.val.style.top=(Y0-h-(b.v===10000?96:78))+'px'});
+    const step=Math.round(T*24)%192;const ox=(step*97)%256,oy=(step*57)%256;g.save();g.translate(-ox,-oy);g.fillStyle=g.createPattern(gt,'repeat');g.fillRect(ox,oy,W,H);g.restore();
+  }};
+
+// ---------- boot ----------
+let DUR=0,render;
+function size(W,H){stage.style.width=W+'px';stage.style.height=H+'px'}
+window.seek=t=>{render(t)};
+Promise.all(['400','600','700','800'].map(w=>document.fonts.load(w+' 20px Montserrat'))).then(async()=>{const r=P[PIECE]();render=r.length?r:(t=>r(t));
+  await Promise.all([...document.images].map(i=>i.complete?0:new Promise(z=>{i.onload=i.onerror=z})));
+  window.DUR=DUR;window.seek(+(Q.get('t')||4.2));window.READY=true});
+</script>
+</body>
+</html>
