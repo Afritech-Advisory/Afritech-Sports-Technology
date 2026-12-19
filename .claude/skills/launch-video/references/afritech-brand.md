@@ -20,8 +20,10 @@ agents and federations scouting Africa's young players".
 - Tournament Desk and match intelligence briefings: the one action is "Book a briefing".
 - Player CV desk: https://afritech-advisory.github.io/afritech-sports-cv-desk/
 - Home site: https://afritechsports.github.io
-- Contact: andrewrukidi@gmail.com (Advisory@afritechsports.com appears on older
-  videos; the afritechsports.com domain is not live, so new work uses the Gmail).
+- Contact (Andrew, 17 Dec 2026): email andrewrukidi@gmail.com, phone and WhatsApp
+  +254 723 859 787 (https://wa.me/254723859787). These replace Advisory@afritechsports.com
+  and +254 715 551 506, which still appear on some older videos; never use the old
+  details in new work.
 
 ## The feeling
 Technical, premium, calm. Decision-grade evidence, never hype.
