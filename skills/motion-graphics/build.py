@@ -136,7 +136,7 @@ if __name__ == "__main__":
     (plugin / ".claude-plugin").mkdir(parents=True)
     (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps({
         "name": "afritech-motion",
-        "version": f"1.1.0+{commit}",
+        "version": f"1.2.0+{commit}",
         "description": "Afritech Sports motion system: Charlie Hills' 15 motion-graphics skills (MIT) with Afritech's brand.md and MOTION.md bundled.",
         "author": {"name": "Afritech Sports (adapted from Charlie Hills, MIT)"},
         "license": "MIT",
