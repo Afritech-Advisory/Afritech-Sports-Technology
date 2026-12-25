@@ -7,7 +7,7 @@
 - Every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
 - Every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
 - If Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to his template), the work goes to Gemini or ChatGPT and their result is sent. Nothing weak ships.
-- Before writing or changing any page, card, dashboard or text, read the Four Sentences (the afritech-four-sentences skill and memory file): who it's for, what they get, why they'd believe us, the one action. Every page's first screen passes the stranger test: someone outside football can say who it's for and what to do next. If not, rewrite before publishing. A sharper sentence goes to Andrew as a lettered Gatekeeper question; never change the master yourself.
+- Before writing or changing any page, card, dashboard or text, read the Four Sentences (the afritech-four-sentences skill and memory file): who it's for, what they get, why they'd believe us, the one action. Every page's first screen passes the stranger test: someone outside football can say who it's for and what to do next. If not, rewrite before publishing. There is no fixed set: ask Andrew for the four sentences on every task as lettered Gatekeeper questions, and his answers are the sentences for that piece (question 22A, 25 Dec 2026). A sharper sentence, or a change to the standard itself, also goes to him as a lettered Gatekeeper question.
 
 ## Motion system (3 Dec 2026)
 
