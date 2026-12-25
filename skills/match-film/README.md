@@ -10,11 +10,11 @@ How Afritech Sports makes a coaching film from original match video. Look, colou
 Team shape and line distances · shaded space (nearest player) · passing options open or closed · numbers up or down · pressing and cover · pattern map of repeats · drill on a 3D pitch.
 
 ## Full tag set
-Technical, tactical, physical, cognitive, scanning, communication, shaded space, distance. Each card carries one label: **SEEN** (visible in the picture), **MEASURED** (from the pitch lines) or **COACH'S READING** (opinion). `v6/code/tags.py` writes the matching tag sheet.
+Technical, tactical, physical, cognitive, scanning, communication, shaded space, distance. Each card carries one label: **SEEN** (visible in the picture), **MEASURED** (from the pitch lines) or **COACH'S READING** (opinion). A tag sheet lists every tag with its film time, value and evidence.
 
 ## Evidence rules
 - Match the footage, the date and the team sheet before naming anyone. A team sheet from another date has different starters.
-- Check head direction picture by picture before any scanning claim. "His back is turned" was wrong once.
+- Check head direction picture by picture before any scanning claim.
 - Positions are good to about 1 m, so new films show whole metres. Say it on screen.
 - Count a pattern in the highlights only, and never word it as a full-match rate. Check each repeat: "same side, same man" can be true while "same target" is false.
 - Count every player in the picture before writing "2 v 6", and say "outfield players in the picture".
