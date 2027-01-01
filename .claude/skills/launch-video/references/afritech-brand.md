@@ -17,7 +17,7 @@ afritech-four-sentences skill; sentence 1 of the shipped U-17 tour read "For clu
 agents and federations scouting Africa's young players".
 
 ## What we promote (with the real link)
-- Tournament Desk and match intelligence briefings: the one action is "Book a briefing".
+- Tournament Desk and match intelligence briefings: the one action is "Message us".
 - Player CV desk: https://afritech-advisory.github.io/afritech-sports-cv-desk/
 - Home site: https://afritechsports.github.io
 - Contact (Andrew, 17 Dec 2026): email andrewrukidi@gmail.com, phone and WhatsApp

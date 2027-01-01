@@ -108,10 +108,12 @@ with its title-loop GIF and end-card still.
    (dataset, live page or approved fact list). Sample figures carry "illustrative" on screen.
 2. Never use plain black or plain white grounds, or orange, teal, gold or green accents.
 3. Never end Afritech's own videos without the Afritech logo end card and one action (for example
-   "Book a briefing"). A client's video ends on the client's own card (section 6b).
+   "Message us"). A client's video ends on the client's own card (section 6b).
 4. Never use a voice, accent or language Andrew has not chosen for that video.
 5. Never use footage or event images without the owner's credit on screen and the
    "Not affiliated with or endorsed by <owner>" line on the end card.
+
+Moving scenes (1 January 2027): only scenes with no real people may be animated from a still. Make a 5-second test before the full length. A camera push, pan or tilt over a real photo is still fine; the people in it never move.
 
 ## 6b. Afritech branding on client work (Andrew, 5 Dec 2026)
 
@@ -134,6 +136,6 @@ The U-17 Tournament Desk tour (103 s, 1080 x 1350, 30 fps):
 4. Each chapter scrolls the real page to the section the voice names; a highlight box
    lands on the exact result as the word is spoken (Senegal 9-0 Cuba).
 5. A real reader quote, no name, on a dimmed ground.
-6. End card: logo, "Recruiting at the U-17 World Cup?", one button "Book a briefing",
+6. End card: logo, "Recruiting at the U-17 World Cup?", one button "Message us",
    the contact line, the deadline and the not-affiliated line.
 In the master look, the same structure runs on logo navy #041448 with blue #006CD2 as the only accent.
