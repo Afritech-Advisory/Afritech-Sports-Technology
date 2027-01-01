@@ -48,6 +48,10 @@ description in `DESC` first. Change brand.md or MOTION.md at the repo root, then
 build so every skill's `references/` copy and the zips match. `UPSTREAM_COMMIT` records
 the commit in use. Re-upload the plugin zip to the Claude app after each update.
 
+**Before you upload a rebuilt plugin:** the copy installed in the Claude app is newer than this
+one (1.3.2). Don't upload `dist/afritech-motion.zip` over it. Add the change to the installed
+copy instead.
+
 ## Client and event looks
 
 See [`../../brands/README.md`](../../brands/README.md).
